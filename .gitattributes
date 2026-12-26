@@ -1,0 +1,7 @@
+
+# Include TMDL model definitions in language statistics
+*.tmdl linguist-detectable
+
+# Recognise Power Query source files
+*.pq linguist-detectable
+*.pqm linguist-detectable
