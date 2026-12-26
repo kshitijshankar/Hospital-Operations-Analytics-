@@ -217,19 +217,6 @@ The `.pbip` descriptor supplied for this README references `HospitalOps.Report`;
 - Replace the illustrative screenshots with exported screenshots from the finished report when available.
 - Document the real dataset, data dictionary, measures, and refresh process once confirmed.
 
-## ✅ Final Checklist Before Publishing to GitHub
-
-- [ ] Add the complete `.pbip` project, including report and semantic-model folders.
-- [ ] Confirm the report opens successfully in Power BI Desktop.
-- [ ] Connect or include an appropriately licensed and shareable dataset.
-- [ ] Validate all DAX measures and KPI calculations.
-- [ ] Test date, department, and ward slicers.
-- [ ] Verify chart labels, totals, percentages, and target thresholds.
-- [ ] Replace mockup images with actual report screenshots if the report has been implemented.
-- [ ] Remove confidential, personal, or patient-identifiable information.
-- [ ] Add dataset attribution, licensing, and source details.
-- [ ] Update the author and portfolio links below.
-
 ## 👤 Author
 
 **Kshitij Shankar****  
