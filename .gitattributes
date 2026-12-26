@@ -1,9 +1,0 @@
-# Power BI project files
-*.pbix linguist-detectable
-*.pbip linguist-detectable
-
-# Power Query files
-*.m linguist-detectable
-
-# DAX files
-*.dax linguist-detectable
