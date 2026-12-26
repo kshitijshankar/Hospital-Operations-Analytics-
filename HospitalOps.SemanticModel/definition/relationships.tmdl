@@ -1,0 +1,26 @@
+relationship 462a2a65-a108-47b1-8b90-bb644f32b5df
+	fromColumn: Admissions.'Month Start'
+	toColumn: Months.'Month Start'
+
+relationship 1aed43d5-fdfe-48ba-9bac-df08cc94ac87
+	fromColumn: Admissions.'Age Group'
+	toColumn: 'Age Groups'.'Age Group'
+
+relationship b94a45bd-3721-498a-a3ba-f4c613e1f38d
+	fromColumn: 'Condition Flags'.'Admission ID'
+	toColumn: Admissions.'Admission ID'
+
+relationship a0142800-2fca-4fd7-a005-dbbc99cb9825
+	fromColumn: 'Risk Flags'.'Admission ID'
+	toColumn: Admissions.'Admission ID'
+
+relationship ae3c8a33-ef34-43e8-9ae4-008d2f4e6560
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Admissions.'month year'
+	toColumn: LocalDateTable_50028cb5-4591-4e0c-b295-dcd824cc482e.Date
+
+relationship 6d306810-17a5-4e5f-b1e0-1b1f7c48cebd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Months.'Month Start'
+	toColumn: LocalDateTable_b9d16927-36b5-431b-bb50-01b48b328d61.Date
+

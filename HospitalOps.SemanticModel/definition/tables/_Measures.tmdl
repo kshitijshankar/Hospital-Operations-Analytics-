@@ -1,0 +1,200 @@
+table _Measures
+	lineageTag: 6e05cf70-ad06-4636-a87f-3e08b1da9a2b
+
+	measure 'Total Admissions' = COUNTROWS(Admissions)
+		formatString: #,0
+		displayFolder: Page 1 Operations
+		lineageTag: 796d4704-5307-48e2-adb0-01df38c79820
+
+	measure 'Avg Length of Stay' = AVERAGE(Admissions[DURATION OF STAY])
+		formatString: 0.0" days"
+		displayFolder: Page 1 Operations
+		lineageTag: 33869355-f794-446c-8aa6-988770f6098c
+
+	measure 'Avg ICU Stay' = AVERAGE(Admissions[duration of intensive unit stay])
+		formatString: 0.0" days"
+		displayFolder: Page 1 Operations
+		lineageTag: 282c9f88-5261-4cd6-b1ed-ec9f4076ab3d
+
+	measure 'Discharged Patients' = CALCULATE([Total Admissions], Admissions[OUTCOME] = "DISCHARGE")
+		formatString: #,0
+		displayFolder: Page 1 Operations
+		lineageTag: 732b9d1a-4577-4b09-8cf0-b05e83dde24d
+
+	measure 'Discharge Rate' = DIVIDE([Discharged Patients], [Total Admissions])
+		formatString: 0.0%
+		displayFolder: Page 1 Operations
+		lineageTag: 4da9d3cd-3ef5-4769-b3d1-5be36523b58e
+
+	measure 'Emergency Admissions' = CALCULATE([Total Admissions], Admissions[Admission Type] = "Emergency")
+		formatString: #,0
+		displayFolder: Page 2 Utilization
+		lineageTag: 954e377d-5638-43a1-a150-a21d458ea363
+
+	measure 'OPD Admissions' = CALCULATE([Total Admissions], Admissions[Admission Type] = "OPD")
+		formatString: #,0
+		displayFolder: Page 2 Utilization
+		lineageTag: 501d8c78-82ff-404e-88c9-536b2bcc23f6
+
+	measure 'Emergency Admission Rate' = DIVIDE([Emergency Admissions], CALCULATE([Total Admissions], REMOVEFILTERS(Admissions[Admission Type])))
+		formatString: 0.0%
+		displayFolder: Page 2 Utilization
+		lineageTag: 7501649e-c9c3-4000-ae2e-43d598cc63ac
+
+	measure 'Total ICU Stay' = SUM(Admissions[duration of intensive unit stay])
+		formatString: #,0" days"
+		displayFolder: Page 2 Utilization
+		lineageTag: 42aab2c4-72fc-483a-9c38-67116d1a2880
+
+	measure 'Expiry Admissions' = CALCULATE([Total Admissions], Admissions[OUTCOME] = "EXPIRY")
+		formatString: #,0
+		displayFolder: Page 3 Outcomes
+		lineageTag: ffd9cd23-a90a-4a25-94f6-702b7a86dc1d
+
+	measure 'Expiry Rate' = DIVIDE([Expiry Admissions], [Total Admissions])
+		formatString: 0.0%
+		displayFolder: Page 3 Outcomes
+		lineageTag: 5fbbe003-37b3-4e77-8c5f-23bf5205e17b
+
+	measure 'DAMA Admissions' = CALCULATE([Total Admissions], Admissions[OUTCOME] = "DAMA")
+		formatString: #,0
+		displayFolder: Page 3 Outcomes
+		lineageTag: fac035c6-c824-4f02-ac14-5493a3a33730
+
+	measure 'DAMA Rate' = DIVIDE([DAMA Admissions], [Total Admissions])
+		formatString: 0.0%
+		displayFolder: Page 3 Outcomes
+		lineageTag: d0d9f0ac-87fa-4163-aa67-243c3ec55bcc
+
+	measure 'Admissions with Comorbidities' =
+			COUNTROWS(
+			    FILTER(
+			        Admissions,
+			        Admissions[DM] = 1 || Admissions[HTN] = 1 || Admissions[CAD] = 1
+			            || Admissions[PRIOR CMP] = 1 || Admissions[CKD] = 1
+			    )
+			)
+		formatString: #,0
+		displayFolder: Page 3 Outcomes
+		lineageTag: b13b62df-82f6-489c-a9b0-54123ba04c9f
+
+	measure 'Condition Admissions' = DISTINCTCOUNT('Condition Flags'[Admission ID])
+		formatString: #,0
+		displayFolder: Page 3 Outcomes
+		lineageTag: 4ee2b8f1-08f2-4eb7-ad59-f147b7ee10ac
+
+	measure 'Risk Factor Admissions' = DISTINCTCOUNT('Risk Flags'[Admission ID])
+		formatString: #,0
+		displayFolder: Page 3 Outcomes
+		lineageTag: a6efcaf5-df1c-4bff-9006-547f7cc70e3b
+
+	measure 'Insight P1 Line 1' =
+			VAR n = [Total Admissions]
+			RETURN
+			    IF(
+			        n = 0,
+			        "No admissions recorded for this selection.",
+			        "Emergency admissions represent " & FORMAT(DIVIDE([Emergency Admissions], n), "0.0%")
+			            & " of recorded admissions; discharge accounts for " & FORMAT([Discharge Rate], "0.0%") & "."
+			            & IF(n < 30, " Small selection: read with caution.", "")
+			    )
+		formatString: General
+		displayFolder: Insights
+		lineageTag: e3d5aae4-246f-4654-ba6b-607122ecd2e9
+
+	measure 'Insight P1 Line 2' =
+			VAR m1 = MIN(Admissions[Month Start])
+			VAR m2 = MAX(Admissions[Month Start])
+			VAR s1 = CALCULATE([Avg Length of Stay], Admissions[Month Start] = m1)
+			VAR s2 = CALCULATE([Avg Length of Stay], Admissions[Month Start] = m2)
+			RETURN
+			    IF(
+			        [Total Admissions] = 0,
+			        "",
+			        IF(
+			            m1 = m2,
+			            "Average stay was " & FORMAT([Avg Length of Stay], "0.0") & " days in " & FORMAT(m1, "mmm yyyy") & ".",
+			            "Average stay was " & FORMAT(s1, "0.0") & " days in " & FORMAT(m1, "mmm yyyy")
+			                & " and " & FORMAT(s2, "0.0") & " days in " & FORMAT(m2, "mmm yyyy") & "."
+			        )
+			    )
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 1b760559-b731-4775-8b27-cfeb95460364
+
+	measure 'Insight P3 Line 1' =
+			VAR eTot = CALCULATE([Total Admissions], REMOVEFILTERS(Admissions[OUTCOME]), Admissions[Admission Type] = "Emergency")
+			VAR oTot = CALCULATE([Total Admissions], REMOVEFILTERS(Admissions[OUTCOME]), Admissions[Admission Type] = "OPD")
+			VAR eDama = DIVIDE(CALCULATE([DAMA Admissions], REMOVEFILTERS(Admissions[OUTCOME]), Admissions[Admission Type] = "Emergency"), eTot)
+			VAR oDama = DIVIDE(CALCULATE([DAMA Admissions], REMOVEFILTERS(Admissions[OUTCOME]), Admissions[Admission Type] = "OPD"), oTot)
+			RETURN
+			    "DAMA was recorded for " & FORMAT(eDama, "0.0%") & " of Emergency and " & FORMAT(oDama, "0.0%")
+			        & " of OPD admissions (unadjusted for clinical condition)."
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 181d3f50-61d8-4f06-b706-bf351a069d8c
+
+	measure 'Top 5 Condition Admissions' =
+			VAR r = RANKX(ALLSELECTED('Condition Flags'[Condition]), [Condition Admissions], , DESC, Dense)
+			RETURN IF(r <= 5, [Condition Admissions])
+		formatString: #,0
+		displayFolder: Page 3 Outcomes
+		lineageTag: 33fce8fc-d2b3-4801-b63b-237961312813
+
+	measure 'Above 60 Share' = DIVIDE(CALCULATE([Total Admissions], Admissions[Age Group] = "Above 60"), [Total Admissions])
+		formatString: 0.0%
+		displayFolder: Page 2 Utilization
+		lineageTag: 9437ea12-7e83-44c4-b585-468a057ee1b9
+
+	measure 'Comorbidity Share' = DIVIDE([Admissions with Comorbidities], [Total Admissions])
+		formatString: 0.0%
+		displayFolder: Page 3 Outcomes
+		lineageTag: 068b4309-4e89-4b1b-92cd-a4bbd39dbaaf
+
+	measure 'Insight Page 1' = IF([Total Admissions] = 0, "No admissions recorded for this selection.", [Insight P1 Line 1] & " " & [Insight P1 Line 2])
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 3a406569-6b6d-4f4a-8329-abc3f8fe7efe
+
+	measure 'Insight Page 2' =
+			IF(
+			    [Total Admissions] = 0,
+			    "No admissions recorded for this selection.",
+			    "Emergency admissions account for " & FORMAT([Emergency Admission Rate], "0.0%") & " of recorded admissions. Average stay is "
+			        & FORMAT(CALCULATE([Avg Length of Stay], Admissions[Admission Type] = "Emergency"), "0.0") & " days for Emergency and "
+			        & FORMAT(CALCULATE([Avg Length of Stay], Admissions[Admission Type] = "OPD"), "0.0") & " days for OPD (unadjusted for clinical condition). Patients above 60 are "
+			        & FORMAT([Above 60 Share], "0.0%") & " of recorded admissions."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: fcc8229f-6fd0-4391-bf7a-3381d606c3c9
+
+	measure 'Insight Page 3' =
+			IF(
+			    [Total Admissions] = 0,
+			    "No admissions recorded for this selection.",
+			    [Insight P3 Line 1] & " " & FORMAT([Comorbidity Share], "0.0%") & " of admissions record at least one of DM, HTN, CAD, prior cardiomyopathy or CKD."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: e603f15d-e6e0-4c91-bdf8-f80391c134f9
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 519a8068-7a49-401c-8539-e28d6bd3474c
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = Int64.Type], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

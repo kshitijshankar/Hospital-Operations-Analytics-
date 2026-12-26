@@ -1,0 +1,558 @@
+table Admissions
+	lineageTag: 79bc580a-a9d1-4d41-8d8a-fc1a66dc2bc6
+
+	column 'Admission ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b646722-1816-424f-a72e-098fca504ac7
+		summarizeBy: none
+		sourceColumn: Admission ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MRD No.'
+		dataType: int64
+		formatString: 0
+		lineageTag: d8da4a11-e860-4a54-bfb7-14abab12b378
+		summarizeBy: sum
+		sourceColumn: MRD No.
+
+		annotation SummarizationSetBy = Automatic
+
+	column AGE
+		dataType: int64
+		formatString: 0
+		lineageTag: 870a43ed-50b9-4773-9d1a-ad5c1d5b91f6
+		summarizeBy: sum
+		sourceColumn: AGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GENDER
+		dataType: string
+		lineageTag: 709dfef2-b766-49fd-b2b3-fb16526cec03
+		summarizeBy: none
+		sourceColumn: GENDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column RURAL
+		dataType: string
+		isHidden
+		lineageTag: cb160e8a-ee7b-4bb5-86e1-83595217c964
+		summarizeBy: none
+		sourceColumn: RURAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TYPE OF ADMISSION-EMERGENCY/OPD'
+		dataType: string
+		isHidden
+		lineageTag: ad6f1b0e-38b0-44d4-b42a-f5974770e50f
+		summarizeBy: none
+		sourceColumn: TYPE OF ADMISSION-EMERGENCY/OPD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'month year'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 2fe93691-7205-415e-b6fd-51ec716cd431
+		summarizeBy: none
+		sourceColumn: month year
+
+		variation Variation
+			isDefault
+			relationship: ae3c8a33-ef34-43e8-9ae4-008d2f4e6560
+			defaultHierarchy: LocalDateTable_50028cb5-4591-4e0c-b295-dcd824cc482e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'DURATION OF STAY'
+		dataType: int64
+		formatString: 0
+		lineageTag: 689d6c91-6592-433c-a84e-493f020d266e
+		summarizeBy: sum
+		sourceColumn: DURATION OF STAY
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'duration of intensive unit stay'
+		dataType: int64
+		formatString: 0
+		lineageTag: b4fb19b5-f637-444a-92d1-41bb231b9782
+		summarizeBy: sum
+		sourceColumn: duration of intensive unit stay
+
+		annotation SummarizationSetBy = Automatic
+
+	column OUTCOME
+		dataType: string
+		lineageTag: 5e5a902d-79f2-4358-8bb1-f25da0d4487a
+		summarizeBy: none
+		sourceColumn: OUTCOME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SMOKING
+		dataType: int64
+		formatString: 0
+		lineageTag: 06af0e4d-43ce-4dba-9b09-366e7fa38c82
+		summarizeBy: sum
+		sourceColumn: SMOKING
+
+		annotation SummarizationSetBy = Automatic
+
+	column ALCOHOL
+		dataType: int64
+		formatString: 0
+		lineageTag: 26d07562-ac12-4962-aa1b-fea449edfa1f
+		summarizeBy: sum
+		sourceColumn: ALCOHOL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DM
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d415ab4-9294-46ad-99da-799629c00bc2
+		summarizeBy: sum
+		sourceColumn: DM
+
+		annotation SummarizationSetBy = Automatic
+
+	column HTN
+		dataType: int64
+		formatString: 0
+		lineageTag: 26a2f5d4-aded-4803-ad7d-a7bbc3f2eaa2
+		summarizeBy: sum
+		sourceColumn: HTN
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAD
+		dataType: int64
+		formatString: 0
+		lineageTag: daf086b6-1c02-46b8-a608-dd977cf62c2a
+		summarizeBy: sum
+		sourceColumn: CAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PRIOR CMP'
+		dataType: int64
+		formatString: 0
+		lineageTag: e5ca5997-6508-4675-8691-6451fb46cac4
+		summarizeBy: sum
+		sourceColumn: PRIOR CMP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CKD
+		dataType: int64
+		formatString: 0
+		lineageTag: 356e546b-3fca-489f-bf81-dcb9dfaeb0d7
+		summarizeBy: sum
+		sourceColumn: CKD
+
+		annotation SummarizationSetBy = Automatic
+
+	column HB
+		dataType: double
+		lineageTag: 300779d0-630a-44f8-840b-f5e4c2aa3022
+		summarizeBy: sum
+		sourceColumn: HB
+
+		annotation SummarizationSetBy = Automatic
+
+	column TLC
+		dataType: double
+		lineageTag: 3e5f14d6-70ec-4d4c-a584-3de8c5b927c0
+		summarizeBy: sum
+		sourceColumn: TLC
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLATELETS
+		dataType: double
+		lineageTag: e501ebcb-cbb3-4374-9782-d064751d4c21
+		summarizeBy: sum
+		sourceColumn: PLATELETS
+
+		annotation SummarizationSetBy = Automatic
+
+	column GLUCOSE
+		dataType: double
+		lineageTag: b567f8d3-45d1-4543-af0e-a93c04bbca2b
+		summarizeBy: sum
+		sourceColumn: GLUCOSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UREA
+		dataType: double
+		lineageTag: 0aec6ce8-bff1-44e4-8233-249dd443a304
+		summarizeBy: sum
+		sourceColumn: UREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREATININE
+		dataType: double
+		lineageTag: b8939fbc-b2b8-4117-95a6-edebf6bd6e8d
+		summarizeBy: sum
+		sourceColumn: CREATININE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BNP
+		dataType: double
+		lineageTag: 4ad27ecf-d4e1-428b-abf0-ddba7db67001
+		summarizeBy: sum
+		sourceColumn: BNP
+
+		annotation SummarizationSetBy = Automatic
+
+	column EF
+		dataType: double
+		lineageTag: a8a34d7f-60f9-48f7-9dc2-5a5e48a54bc1
+		summarizeBy: sum
+		sourceColumn: EF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RAISED CARDIAC ENZYMES'
+		dataType: int64
+		formatString: 0
+		lineageTag: 244e868b-7a32-4e91-9382-47e9077c675b
+		summarizeBy: sum
+		sourceColumn: RAISED CARDIAC ENZYMES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SEVERE ANAEMIA'
+		dataType: int64
+		formatString: 0
+		lineageTag: f22d3009-d923-438d-9f8a-a7e7e5ebe040
+		summarizeBy: sum
+		sourceColumn: SEVERE ANAEMIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANAEMIA
+		dataType: int64
+		formatString: 0
+		lineageTag: e07ed8d8-7d68-402d-9982-152a84238f4f
+		summarizeBy: sum
+		sourceColumn: ANAEMIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'STABLE ANGINA'
+		dataType: int64
+		formatString: 0
+		lineageTag: 37a8f264-dd33-44e3-9c65-975189623a57
+		summarizeBy: sum
+		sourceColumn: STABLE ANGINA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACS
+		dataType: int64
+		formatString: 0
+		lineageTag: a6a2a2ac-7330-47ff-a1be-7867f55927a8
+		summarizeBy: sum
+		sourceColumn: ACS
+
+		annotation SummarizationSetBy = Automatic
+
+	column STEMI
+		dataType: int64
+		formatString: 0
+		lineageTag: 3496043c-35b9-45b9-a125-37ec0f4f431e
+		summarizeBy: sum
+		sourceColumn: STEMI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ATYPICAL CHEST PAIN'
+		dataType: int64
+		formatString: 0
+		lineageTag: 53ffc16d-e895-412f-85e5-9ddc2771a060
+		summarizeBy: sum
+		sourceColumn: ATYPICAL CHEST PAIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HEART FAILURE'
+		dataType: int64
+		formatString: 0
+		lineageTag: 76872d33-8b4e-439a-86af-47c9edd283f4
+		summarizeBy: sum
+		sourceColumn: HEART FAILURE
+
+		annotation SummarizationSetBy = Automatic
+
+	column HFREF
+		dataType: int64
+		formatString: 0
+		lineageTag: a69fc1b3-f71d-4c73-8ca9-a7e4cb262b02
+		summarizeBy: sum
+		sourceColumn: HFREF
+
+		annotation SummarizationSetBy = Automatic
+
+	column HFNEF
+		dataType: int64
+		formatString: 0
+		lineageTag: fda5072c-612c-4688-80aa-2f929423443b
+		summarizeBy: sum
+		sourceColumn: HFNEF
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALVULAR
+		dataType: int64
+		formatString: 0
+		lineageTag: bcbb6f67-0208-4d51-a215-07dd771c4ac0
+		summarizeBy: sum
+		sourceColumn: VALVULAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHB
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dd44eb3-2c87-4cb9-81e9-b8b0c03a518a
+		summarizeBy: sum
+		sourceColumn: CHB
+
+		annotation SummarizationSetBy = Automatic
+
+	column SSS
+		dataType: int64
+		formatString: 0
+		lineageTag: bcc5cc21-24f3-4af1-baf5-0d74b2d3608f
+		summarizeBy: sum
+		sourceColumn: SSS
+
+		annotation SummarizationSetBy = Automatic
+
+	column AKI
+		dataType: int64
+		formatString: 0
+		lineageTag: 67d2fa0c-2f98-4d1b-83e8-575db3d5c486
+		summarizeBy: sum
+		sourceColumn: AKI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CVA INFRACT'
+		dataType: int64
+		formatString: 0
+		lineageTag: c6dee5f6-83ce-4333-9ac5-6067fbfb7b5f
+		summarizeBy: sum
+		sourceColumn: CVA INFRACT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CVA BLEED'
+		dataType: int64
+		formatString: 0
+		lineageTag: 13ede389-3869-417f-8fb4-1be798b5d4f9
+		summarizeBy: sum
+		sourceColumn: CVA BLEED
+
+		annotation SummarizationSetBy = Automatic
+
+	column AF
+		dataType: int64
+		formatString: 0
+		lineageTag: 48324d77-50e2-400a-a4bf-7f34fefa2562
+		summarizeBy: sum
+		sourceColumn: AF
+
+		annotation SummarizationSetBy = Automatic
+
+	column VT
+		dataType: int64
+		formatString: 0
+		lineageTag: 00f2c2bc-87b1-4b6c-bd43-c34fef05c0c9
+		summarizeBy: sum
+		sourceColumn: VT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PSVT
+		dataType: int64
+		formatString: 0
+		lineageTag: 65b5b4cf-d95a-4530-bcd7-74c55fa20d7d
+		summarizeBy: sum
+		sourceColumn: PSVT
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONGENITAL
+		dataType: int64
+		formatString: 0
+		lineageTag: fcebfade-6a6d-4779-aa15-a86691f05669
+		summarizeBy: sum
+		sourceColumn: CONGENITAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column UTI
+		dataType: int64
+		formatString: 0
+		lineageTag: 94058162-5241-42e8-93e8-9f1db1eee704
+		summarizeBy: sum
+		sourceColumn: UTI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NEURO CARDIOGENIC SYNCOPE'
+		dataType: int64
+		formatString: 0
+		lineageTag: aa2ae3bb-eb78-403f-ab38-ce9796a80095
+		summarizeBy: sum
+		sourceColumn: NEURO CARDIOGENIC SYNCOPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORTHOSTATIC
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f0f3eb3-0666-44b3-9447-f5104e2b1c52
+		summarizeBy: sum
+		sourceColumn: ORTHOSTATIC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'INFECTIVE ENDOCARDITIS'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ce8457e-804d-49e7-95e5-994967b04a62
+		summarizeBy: sum
+		sourceColumn: INFECTIVE ENDOCARDITIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DVT
+		dataType: int64
+		formatString: 0
+		lineageTag: e3f55fa9-912c-44d1-8f9e-71d8de457280
+		summarizeBy: sum
+		sourceColumn: DVT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CARDIOGENIC SHOCK'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ae4b287-6f93-462e-ae32-7eac43176211
+		summarizeBy: sum
+		sourceColumn: CARDIOGENIC SHOCK
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHOCK
+		dataType: int64
+		formatString: 0
+		lineageTag: d310d687-515c-41d0-9a0b-4838f08a9d6f
+		summarizeBy: sum
+		sourceColumn: SHOCK
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PULMONARY EMBOLISM'
+		dataType: int64
+		formatString: 0
+		lineageTag: 99e75221-1cdc-42ff-b0f6-f1cceb91c207
+		summarizeBy: sum
+		sourceColumn: PULMONARY EMBOLISM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CHEST INFECTION'
+		dataType: int64
+		formatString: 0
+		lineageTag: 301bd644-1959-4486-beef-d25b90d1babb
+		summarizeBy: sum
+		sourceColumn: CHEST INFECTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Admission Type'
+		dataType: string
+		lineageTag: 728b13eb-e911-4430-a1d3-0b93054b364c
+		summarizeBy: none
+		sourceColumn: Admission Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 4c3966de-6ed0-4f37-bccd-852de251ff8f
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 61268a6b-29e0-4aa2-955f-ff4372cc5ca2
+		summarizeBy: none
+		sourceColumn: Age Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: de038d43-5a1a-4b17-8ed0-a89285526e73
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Admissions = m
+		mode: import
+		source =
+				let
+				    RawPath = Text.Trim(Text.Remove(SourceFile, {Character.FromNumber(34)})),
+				    FilePath = if Text.EndsWith(Text.Lower(RawPath), ".xlsx") then RawPath else Text.TrimEnd(RawPath, "\") & "\HDHI Admission data 2019.xlsx",
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Sheet = Source{0}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalarTypes = true]),
+				    Trimmed = Table.TransformColumnNames(Promoted, Text.Trim),
+				    // 1. remove the totals row at the bottom of the sheet (no outcome, no month)
+				    NoTotals = Table.SelectRows(Trimmed, each [OUTCOME] <> null and [month year] <> null),
+				    // 2. remove rows identical in all columns (exact duplicates)
+				    Dedup = Table.Distinct(NoTotals),
+				    // 3. D.O.A / D.O.D are unreliable (mixed text/dates, day-month swaps): not used
+				    DropDates = Table.RemoveColumns(Dedup, {"D.O.A", "D.O.D"}),
+				    Typed = Table.TransformColumnTypes(DropDates, {
+				        {"MRD No.", Int64.Type}, {"AGE", Int64.Type}, {"GENDER", type text}, {"RURAL", type text},
+				        {"TYPE OF ADMISSION-EMERGENCY/OPD", type text}, {"month year", type date},
+				        {"DURATION OF STAY", Int64.Type}, {"duration of intensive unit stay", Int64.Type}, {"OUTCOME", type text},
+				        {"SMOKING", Int64.Type}, {"ALCOHOL", Int64.Type}, {"DM", Int64.Type}, {"HTN", Int64.Type}, {"CAD", Int64.Type},
+				        {"PRIOR CMP", Int64.Type}, {"CKD", Int64.Type},
+				        {"HB", type number}, {"TLC", type number}, {"PLATELETS", type number}, {"GLUCOSE", type number},
+				        {"UREA", type number}, {"CREATININE", type number}, {"BNP", type number}, {"EF", type number},
+				        {"RAISED CARDIAC ENZYMES", Int64.Type}, {"SEVERE ANAEMIA", Int64.Type}, {"ANAEMIA", Int64.Type}, {"STABLE ANGINA", Int64.Type}, {"ACS", Int64.Type}, {"STEMI", Int64.Type}, {"ATYPICAL CHEST PAIN", Int64.Type}, {"HEART FAILURE", Int64.Type}, {"HFREF", Int64.Type}, {"HFNEF", Int64.Type}, {"VALVULAR", Int64.Type}, {"CHB", Int64.Type}, {"SSS", Int64.Type}, {"AKI", Int64.Type}, {"CVA INFRACT", Int64.Type}, {"CVA BLEED", Int64.Type}, {"AF", Int64.Type}, {"VT", Int64.Type}, {"PSVT", Int64.Type}, {"CONGENITAL", Int64.Type}, {"UTI", Int64.Type}, {"NEURO CARDIOGENIC SYNCOPE", Int64.Type}, {"ORTHOSTATIC", Int64.Type}, {"INFECTIVE ENDOCARDITIS", Int64.Type}, {"DVT", Int64.Type}, {"CARDIOGENIC SHOCK", Int64.Type}, {"SHOCK", Int64.Type}, {"PULMONARY EMBOLISM", Int64.Type}, {"CHEST INFECTION", Int64.Type}}),
+				    AddId = Table.AddIndexColumn(Typed, "Admission ID", 1, 1, Int64.Type),
+				    AddType = Table.AddColumn(AddId, "Admission Type", each if [#"TYPE OF ADMISSION-EMERGENCY/OPD"] = "E" then "Emergency" else if [#"TYPE OF ADMISSION-EMERGENCY/OPD"] = "O" then "OPD" else null, type text),
+				    AddArea = Table.AddColumn(AddType, "Area", each if [RURAL] = "R" then "Rural" else if [RURAL] = "U" then "Urban" else null, type text),
+				    AddAge = Table.AddColumn(AddArea, "Age Group", each if [AGE] < 18 then "Below 18" else if [AGE] <= 30 then "18-30" else if [AGE] <= 45 then "31-45" else if [AGE] <= 60 then "46-60" else "Above 60", type text),
+				    AddMonth = Table.AddColumn(AddAge, "Month Start", each Date.StartOfMonth([month year]), type date),
+				    Gender = Table.TransformColumns(AddMonth, {{"GENDER", each if _ = "F" then "Female" else if _ = "M" then "Male" else null, type text}})
+				in
+				    Gender
+
+	annotation PBI_ResultType = Table
+

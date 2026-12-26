@@ -1,0 +1,5 @@
+expression SourceFile = "E:\POWER BI\PROJECT 2\Data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1151b063-2105-4ec5-8ba5-335a101dd0fa
+
+	annotation PBI_ResultType = Text
+

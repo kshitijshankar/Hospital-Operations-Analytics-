@@ -1,0 +1,36 @@
+table 'Risk Flags'
+	lineageTag: ca1bfdd4-eea1-4819-b930-d385765e1fd3
+
+	column 'Admission ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 14478a62-023e-49cb-acb3-fb2eec8aa824
+		summarizeBy: none
+		sourceColumn: Admission ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Factor'
+		dataType: string
+		lineageTag: 03b717e6-73f9-4675-a750-4ff33ea80e84
+		summarizeBy: none
+		sourceColumn: Risk Factor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Risk Flags' = m
+		mode: import
+		source =
+				let
+				    Source = Admissions,
+				    Selected = Table.SelectColumns(Source, {"Admission ID", "DM", "HTN", "CAD", "CKD", "SMOKING", "ALCOHOL"}),
+				    Unpivoted = Table.UnpivotOtherColumns(Selected, {"Admission ID"}, "Risk Factor", "Flag"),
+				    Present = Table.SelectRows(Unpivoted, each [Flag] = 1),
+				    Pretty = Table.TransformColumns(Present, {{"Risk Factor", each if _ = "SMOKING" then "Smoking" else if _ = "ALCOHOL" then "Alcohol" else _, type text}}),
+				    Final = Table.RemoveColumns(Pretty, {"Flag"})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+

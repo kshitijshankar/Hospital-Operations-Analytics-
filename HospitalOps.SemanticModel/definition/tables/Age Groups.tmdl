@@ -1,0 +1,33 @@
+table 'Age Groups'
+	lineageTag: dbb970ad-623b-4d62-8cf6-fe7b2f6d463b
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 61bb042d-2d81-4d02-baff-50186eb9703e
+		summarizeBy: none
+		sourceColumn: Age Group
+		sortByColumn: 'Sort order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f0df3585-ccfe-45ee-8d29-2f9060a8dc89
+		summarizeBy: none
+		sourceColumn: Sort order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Age Groups' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Age Group" = text, #"Sort order" = Int64.Type],
+				        {{"Below 18", 1}, {"18-30", 2}, {"31-45", 3}, {"46-60", 4}, {"Above 60", 5}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

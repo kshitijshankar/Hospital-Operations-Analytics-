@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["SourceFile","Admissions","Months","Age Groups","Condition Flags","Risk Flags","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Admissions
+ref table Months
+ref table 'Age Groups'
+ref table 'Condition Flags'
+ref table 'Risk Flags'
+ref table _Measures
+ref table DateTableTemplate_0945870a-f9ca-4f38-b794-ca993472705b
+ref table LocalDateTable_50028cb5-4591-4e0c-b295-dcd824cc482e
+ref table LocalDateTable_b9d16927-36b5-431b-bb50-01b48b328d61
+

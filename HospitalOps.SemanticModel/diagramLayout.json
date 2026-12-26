@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 858.10255969907757,
+            "y": 180.30157664863066
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "6e05cf70-ad06-4636-a87f-3e08b1da9a2b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.0479364683473,
+            "y": 130.3602000004702
+          },
+          "nodeIndex": "Admissions",
+          "nodeLineageTag": "79bc580a-a9d1-4d41-8d8a-fc1a66dc2bc6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 333.58391921339785
+          },
+          "nodeIndex": "Age Groups",
+          "nodeLineageTag": "dbb970ad-623b-4d62-8cf6-fe7b2f6d463b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.9385149796866,
+            "y": -50
+          },
+          "nodeIndex": "Condition Flags",
+          "nodeLineageTag": "09facd01-269b-4b49-b629-57d444602152",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.15810322330663,
+            "y": 482.60315329726131
+          },
+          "nodeIndex": "Months",
+          "nodeLineageTag": "1516def3-a0d6-4574-adec-4058ffe283c4",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.10255969907735,
+            "y": 94.231806349453279
+          },
+          "nodeIndex": "Risk Flags",
+          "nodeLineageTag": "ca1bfdd4-eea1-4819-b930-d385765e1fd3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

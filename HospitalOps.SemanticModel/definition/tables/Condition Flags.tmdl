@@ -1,0 +1,37 @@
+table 'Condition Flags'
+	lineageTag: 09facd01-269b-4b49-b629-57d444602152
+
+	column 'Admission ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ef32acf7-381d-4848-af55-908802c7c183
+		summarizeBy: none
+		sourceColumn: Admission ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Condition
+		dataType: string
+		lineageTag: e2fe5991-9f5e-472a-aaa4-f0bee9b8aa36
+		summarizeBy: none
+		sourceColumn: Condition
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Condition Flags' = m
+		mode: import
+		source =
+				let
+				    Source = Admissions,
+				    Selected = Table.SelectColumns(Source, {"Admission ID", "SEVERE ANAEMIA", "ANAEMIA", "STABLE ANGINA", "ACS", "STEMI", "ATYPICAL CHEST PAIN", "HEART FAILURE", "HFREF", "HFNEF", "VALVULAR", "CHB", "SSS", "AKI", "CVA INFRACT", "CVA BLEED", "AF", "VT", "PSVT", "CONGENITAL", "UTI", "NEURO CARDIOGENIC SYNCOPE", "ORTHOSTATIC", "INFECTIVE ENDOCARDITIS", "DVT", "CARDIOGENIC SHOCK", "SHOCK", "PULMONARY EMBOLISM", "CHEST INFECTION"}),
+				    Unpivoted = Table.UnpivotOtherColumns(Selected, {"Admission ID"}, "Condition", "Flag"),
+				    Present = Table.SelectRows(Unpivoted, each [Flag] = 1),
+				    Acronyms = {"ACS","STEMI","HFREF","HFNEF","CHB","SSS","AKI","AF","VT","PSVT","UTI","DVT","CVA"},
+				    Pretty = Table.TransformColumns(Present, {{"Condition", each Text.Combine(List.Transform(Text.Split(_, " "), (w) => if List.Contains(Acronyms, w) then w else Text.Proper(w)), " "), type text}}),
+				    Final = Table.RemoveColumns(Pretty, {"Flag"})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+

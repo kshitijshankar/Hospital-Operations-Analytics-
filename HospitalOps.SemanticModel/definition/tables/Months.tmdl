@@ -1,0 +1,42 @@
+table Months
+	lineageTag: 1516def3-a0d6-4574-adec-4058ffe283c4
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: e8c996d2-1ccf-45e3-aed1-05e509b65ec5
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		variation Variation
+			isDefault
+			relationship: 6d306810-17a5-4e5f-b1e0-1b1f7c48cebd
+			defaultHierarchy: LocalDateTable_b9d16927-36b5-431b-bb50-01b48b328d61.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month-Year label'
+		dataType: string
+		lineageTag: b9352871-de78-491c-9244-c5c68e472e9d
+		summarizeBy: none
+		sourceColumn: Month-Year label
+		sortByColumn: 'Month Start'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Months = m
+		mode: import
+		source =
+				let
+				    Source = Admissions,
+				    Distinct = Table.Distinct(Table.SelectColumns(Source, {"Month Start"})),
+				    Labelled = Table.AddColumn(Distinct, "Month-Year label", each Date.ToText([Month Start], [Format = "MMM yyyy", Culture = "en-US"]), type text),
+				    Sorted = Table.Sort(Labelled, {{"Month Start", Order.Ascending}})
+				in
+				    Sorted
+
+	annotation PBI_ResultType = Table
+
